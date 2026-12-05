@@ -207,6 +207,24 @@ async def get_global_natural_hazards(category: str = "", status: str = "open", l
 
 
 @mcp.tool()
+async def get_ecb_fx_rates(base: str = "USD", symbols: str = "EUR,GBP,JPY,CHF,CAD,AUD,CNY") -> str:
+    """Fetch official European Central Bank reference FX rates with 30-day momentum in basis points (bps)."""
+    return await _query("/pods/macro-fx/v1/fx", "/pods/macro-fx/v1/preview", {"base": base, "symbols": symbols})
+
+
+@mcp.tool()
+async def get_us_treasury_yields(limit: int = 15) -> str:
+    """Fetch official US Treasury Fiscal Data interest rates across Treasury Bills, Notes, Bonds, TIPS, and FRNs."""
+    return await _query("/pods/macro-fx/v1/treasury", "/pods/macro-fx/v1/preview", {"limit": limit})
+
+
+@mcp.tool()
+async def get_worldbank_macro(indicator: str = "cpi", countries: str = "USA,DEU,ITA,FRA,GBR,JPN") -> str:
+    """Fetch official World Bank macro indicators (indicator: cpi, gdp_growth, unemployment, debt_to_gdp) for ISO3 countries."""
+    return await _query("/pods/macro-fx/v1/macro", "/pods/macro-fx/v1/preview", {"indicator": indicator, "countries": countries})
+
+
+@mcp.tool()
 async def get_instant_api_key_checkout(plan: str = "micro", topup_existing_key: str = "") -> str:
     """Generate an instant Stripe Checkout URL for repeatable All-Access packs: 'micro' (€3 / 50 calls), 'starter' (€9 / 250 calls), 'pro' (€29 / 1,200 calls), 'scale' (€79 / 5,000 calls), 'agency' (€199 / 20,000 calls). Pass topup_existing_key (aoe_live_...) to add credits directly onto an existing key."""
     valid = {"micro", "starter", "pro", "scale", "agency"}
