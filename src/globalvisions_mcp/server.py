@@ -135,6 +135,33 @@ async def get_fda_recalls(domain: str = "drug", keyword: str = "", limit: int = 
 
 
 @mcp.tool()
+async def get_defi_yields(
+    chain: str = "",
+    stablecoin_only: bool = True,
+    min_tvl_usd: float = 1_000_000.0,
+    limit: int = 15,
+) -> str:
+    """Fetch risk-adjusted live DeFi yield pools (organic vs incentive APY, IL risk, TVL depth) across Ethereum, Arbitrum, Base, Solana, etc."""
+    params: dict[str, Any] = {
+        "stablecoin_only": str(stablecoin_only).lower(),
+        "min_tvl_usd": min_tvl_usd,
+        "limit": limit,
+    }
+    if chain:
+        params["chain"] = chain
+    return await _query("/pods/defi-intel/v1/yields", "/pods/defi-intel/v1/preview", params)
+
+
+@mcp.tool()
+async def get_defi_hacks(chain: str = "", min_loss_usd: float = 0.0, limit: int = 15) -> str:
+    """Fetch recent normalized DeFi protocol exploits, bridge hacks, and loss amounts for crypto security & risk-off agents."""
+    params: dict[str, Any] = {"min_loss_usd": min_loss_usd, "limit": limit}
+    if chain:
+        params["chain"] = chain
+    return await _query("/pods/defi-intel/v1/hacks", "/pods/defi-intel/v1/preview", params)
+
+
+@mcp.tool()
 async def get_instant_api_key_checkout(plan: str = "micro", topup_existing_key: str = "") -> str:
     """Generate an instant Stripe Checkout URL for repeatable All-Access packs: 'micro' (€3 / 50 calls), 'starter' (€9 / 250 calls), 'pro' (€29 / 1,200 calls), 'scale' (€79 / 5,000 calls), 'agency' (€199 / 20,000 calls). Pass topup_existing_key (aoe_live_...) to add credits directly onto an existing key."""
     valid = {"micro", "starter", "pro", "scale", "agency"}
