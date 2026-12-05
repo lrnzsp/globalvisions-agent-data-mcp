@@ -1,0 +1,129 @@
+"""MCP Server connecting AI agents to GlobalVisions real-time EU TED, US SEC EDGAR, and Global CVE/OSV APIs."""
+
+from __future__ import annotations
+
+import json
+import os
+from typing import Any
+
+import httpx
+
+try:
+    from mcp.server.mcpserver import MCPServer as _MCPServer
+except ImportError:
+    from mcp.server.fastmcp import FastMCP as _MCPServer  # type: ignore[no-redef]
+
+BASE_URL = os.environ.get("GLOBALVISIONS_API_BASE", "https://aoe-gv-engine.fly.dev").rstrip("/")
+HUB_URL = "https://globalvisions.it/agent-data/"
+
+mcp = _MCPServer(
+    name="globalvisions-agent-data",
+    instructions=(
+        "Real-time structured international intelligence for AI agents: "
+        "US SEC EDGAR corporate/insider filings (8-K, Form 4, 10-K/Q, SC 13D), "
+        "EU TED public procurement tenders, and Global OSV/CVE supply-chain security advisories. "
+        "Set GLOBALVISIONS_API_KEY (from https://globalvisions.it/agent-data/) for full 50-record queries; "
+        "without a key, tools automatically return a free 3-record live preview."
+    ),
+)
+
+
+def _headers() -> dict[str, str]:
+    headers: dict[str, str] = {"Accept": "application/json"}
+    api_key = os.environ.get("GLOBALVISIONS_API_KEY", "").strip()
+    if api_key:
+        headers["X-API-Key"] = api_key
+    x_pay = os.environ.get("GLOBALVISIONS_X_PAYMENT", "").strip()
+    if x_pay:
+        headers["X-Payment"] = x_pay
+    return headers
+
+
+async def _query(paid_path: str, preview_path: str, params: dict[str, Any]) -> str:
+    hdrs = _headers()
+    has_auth = "X-API-Key" in hdrs or "X-Payment" in hdrs
+    path = paid_path if has_auth else preview_path
+    async with httpx.AsyncClient(timeout=25.0) as client:
+        resp = await client.get(f"{BASE_URL}{path}", params=params, headers=hdrs)
+        if resp.status_code == 402:
+            return json.dumps(
+                {
+                    "status": 402,
+                    "message": "API key missing/exhausted or payment required. Get an instant key (€29 single feed / €79 all-access) at https://globalvisions.it/agent-data/",
+                    "payment_challenge": resp.json(),
+                },
+                indent=2,
+            )
+        resp.raise_for_status()
+        data = resp.json()
+        if not has_auth:
+            data["upgrade_note"] = f"Showing free 3-record preview. Set GLOBALVISIONS_API_KEY from {HUB_URL} for up to 50 records/call."
+        return json.dumps(data, indent=2)
+
+
+@mcp.tool()
+async def get_us_sec_filings(
+    category: str = "material_events",
+    keyword: str = "artificial intelligence",
+    limit: int = 10,
+) -> str:
+    """Fetch live normalized US SEC EDGAR filings (material_events=8-K, insider_trading=Form 4, earnings_reports=10-K/Q, activist_ma=SC 13D/S-4)."""
+    return await _query(
+        "/pods/sec-filings/v1/filings",
+        "/pods/sec-filings/v1/preview",
+        {"category": category, "q": keyword, "limit": limit},
+    )
+
+
+@mcp.tool()
+async def get_eu_tenders(
+    sector: str = "it_software",
+    country: str = "",
+    keyword: str = "",
+    limit: int = 10,
+) -> str:
+    """Fetch live normalized European Union public procurement notices from official EU TED v3 (sectors: it_software, business_consulting, engineering_energy, all; country ISO3 e.g. ITA, DEU, FRA)."""
+    params: dict[str, Any] = {"sector": sector, "limit": limit}
+    if country:
+        params["country"] = country.upper()
+    if keyword:
+        params["q"] = keyword
+    return await _query("/pods/eu-ted/v1/tenders", "/pods/eu-ted/v1/preview", params)
+
+
+@mcp.tool()
+async def get_package_vulnerabilities(
+    ecosystem: str = "PyPI",
+    package: str = "langchain",
+    version: str = "",
+    limit: int = 10,
+) -> str:
+    """Fetch live normalized CVEs, severity scores, and fixed versions from OSV.dev (ecosystems: PyPI, npm, Go, crates.io, Maven)."""
+    params: dict[str, Any] = {"ecosystem": ecosystem, "package": package, "limit": limit}
+    if version:
+        params["version"] = version
+    return await _query("/pods/vuln-intel/v1/advisories", "/pods/vuln-intel/v1/preview", params)
+
+
+@mcp.tool()
+async def get_instant_api_key_checkout(plan: str = "all_access_bundle") -> str:
+    """Generate an instant Stripe Checkout URL for a GlobalVisions API key (plan: 'all_access_bundle' EUR 79 / 5,000 calls, or 'sec', 'eu_ted', 'vuln' EUR 29 / 1,000 calls)."""
+    endpoints = {
+        "all_access_bundle": "/v1/bundle-checkout",
+        "sec": "/pods/sec-filings/v1/checkout",
+        "eu_ted": "/pods/eu-ted/v1/checkout",
+        "vuln": "/pods/vuln-intel/v1/checkout",
+    }
+    ep = endpoints.get(plan, "/v1/bundle-checkout")
+    async with httpx.AsyncClient(timeout=20.0) as client:
+        resp = await client.post(f"{BASE_URL}{ep}")
+        resp.raise_for_status()
+        return json.dumps(resp.json(), indent=2)
+
+
+def main() -> None:
+    mcp.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

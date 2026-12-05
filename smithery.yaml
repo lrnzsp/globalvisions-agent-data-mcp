@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      globalvisionsApiKey:
+        type: string
+        description: "Optional GlobalVisions API key (aoe_live_...) from https://globalvisions.it/agent-data/. Leave empty for free 3-record live preview mode."
+  commandFunction: |-
+    (config) => ({
+      command: "uvx",
+      args: ["--from", "git+https://github.com/lrnzsp/globalvisions-agent-data-mcp", "globalvisions-mcp"],
+      env: config.globalvisionsApiKey ? { GLOBALVISIONS_API_KEY: config.globalvisionsApiKey } : {}
+    })
