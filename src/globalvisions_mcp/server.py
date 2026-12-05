@@ -106,6 +106,35 @@ async def get_package_vulnerabilities(
 
 
 @mcp.tool()
+async def get_prediction_market_signals(min_volume_24h: float = 5000.0, limit: int = 15) -> str:
+    """Scan live Polymarket markets for YES+NO probability-sum divergence (bps), 24h volume velocity, and liquidity anomalies."""
+    return await _query(
+        "/pods/prediction-arb/v1/signals",
+        "/pods/prediction-arb/v1/preview",
+        {"min_volume_24h": min_volume_24h, "limit": limit},
+    )
+
+
+@mcp.tool()
+async def get_clinical_trials(condition: str = "oncology", status: str = "RECRUITING", limit: int = 10) -> str:
+    """Fetch live normalized NIH ClinicalTrials.gov v2 biotech studies with phase, sponsor, enrollment, and completion catalyst dates."""
+    return await _query(
+        "/pods/clinical-trials/v1/studies",
+        "/pods/clinical-trials/v1/preview",
+        {"condition": condition, "status": status, "limit": limit},
+    )
+
+
+@mcp.tool()
+async def get_fda_recalls(domain: str = "drug", keyword: str = "", limit: int = 10) -> str:
+    """Fetch live normalized US openFDA recalls & enforcement alerts (domain: drug, food, device)."""
+    params: dict[str, Any] = {"domain": domain, "limit": limit}
+    if keyword:
+        params["q"] = keyword
+    return await _query("/pods/fda-recalls/v1/recalls", "/pods/fda-recalls/v1/preview", params)
+
+
+@mcp.tool()
 async def get_instant_api_key_checkout(plan: str = "micro", topup_existing_key: str = "") -> str:
     """Generate an instant Stripe Checkout URL for repeatable All-Access packs: 'micro' (€3 / 50 calls), 'starter' (€9 / 250 calls), 'pro' (€29 / 1,200 calls), 'scale' (€79 / 5,000 calls), 'agency' (€199 / 20,000 calls). Pass topup_existing_key (aoe_live_...) to add credits directly onto an existing key."""
     valid = {"micro", "starter", "pro", "scale", "agency"}
