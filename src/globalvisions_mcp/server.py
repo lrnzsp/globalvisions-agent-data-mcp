@@ -106,17 +106,15 @@ async def get_package_vulnerabilities(
 
 
 @mcp.tool()
-async def get_instant_api_key_checkout(plan: str = "all_access_bundle") -> str:
-    """Generate an instant Stripe Checkout URL for a GlobalVisions API key (plan: 'all_access_bundle' EUR 79 / 5,000 calls, or 'sec', 'eu_ted', 'vuln' EUR 29 / 1,000 calls)."""
-    endpoints = {
-        "all_access_bundle": "/v1/bundle-checkout",
-        "sec": "/pods/sec-filings/v1/checkout",
-        "eu_ted": "/pods/eu-ted/v1/checkout",
-        "vuln": "/pods/vuln-intel/v1/checkout",
-    }
-    ep = endpoints.get(plan, "/v1/bundle-checkout")
+async def get_instant_api_key_checkout(plan: str = "micro", topup_existing_key: str = "") -> str:
+    """Generate an instant Stripe Checkout URL for repeatable All-Access packs: 'micro' (€3 / 50 calls), 'starter' (€9 / 250 calls), 'pro' (€29 / 1,200 calls), 'scale' (€79 / 5,000 calls), 'agency' (€199 / 20,000 calls). Pass topup_existing_key (aoe_live_...) to add credits directly onto an existing key."""
+    valid = {"micro", "starter", "pro", "scale", "agency"}
+    tier = plan.lower() if plan.lower() in valid else "micro"
+    headers: dict[str, str] = {}
+    if topup_existing_key.strip().startswith("aoe_live_"):
+        headers["X-API-Key"] = topup_existing_key.strip()
     async with httpx.AsyncClient(timeout=20.0) as client:
-        resp = await client.post(f"{BASE_URL}{ep}")
+        resp = await client.post(f"{BASE_URL}/v1/checkout/{tier}", headers=headers)
         resp.raise_for_status()
         return json.dumps(resp.json(), indent=2)
 

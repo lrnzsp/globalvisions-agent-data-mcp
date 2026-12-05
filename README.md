@@ -9,7 +9,12 @@ Real-time, machine-tailored international data feeds for AI agents (**Claude Des
 1. **`get_us_sec_filings`** — Live normalized US **SEC EDGAR** filings (`8-K` material events, `Form 4` insider buys/sells, `10-K`/`10-Q` earnings, `SC 13D` activist stakes) with direct SEC archive URLs.
 2. **`get_eu_tenders`** — Live normalized **European Union public procurement notices** (official EU TED API v3) filtered by CPV sector, ISO3 country (`ITA`, `DEU`, `FRA`, `ESP`, etc.), and keyword.
 3. **`get_package_vulnerabilities`** — Live normalized **CVE / OSV.dev** supply-chain security advisories, severity scores, and exact fixed versions across `PyPI`, `npm`, `Go`, `crates.io`, and `Maven`.
-4. **`get_instant_api_key_checkout`** — Creates an instant Stripe Checkout URL (€29 single feed / 1,000 calls, or **€79 All-Access Bundle / 5,000 calls across all 3 feeds**).
+4. **`get_instant_api_key_checkout`** — Creates an instant Stripe Checkout URL across every price tier (repeatable top-ups supported onto any existing `aoe_live_...` key!):
+   - **`micro` — €3** (50 All-Access calls)
+   - **`starter` — €9** (250 All-Access calls)
+   - **`pro` — €29** (1,200 All-Access calls)
+   - **`scale` — €79** (5,000 All-Access calls)
+   - **`agency` — €199** (20,000 All-Access calls)
 
 > Works **out-of-the-box for free** in 3-record live preview mode (zero key needed). Set `GLOBALVISIONS_API_KEY` from [globalvisions.it/agent-data/](https://globalvisions.it/agent-data/) for full 50-record production queries.
 
