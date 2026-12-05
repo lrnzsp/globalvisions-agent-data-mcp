@@ -225,6 +225,32 @@ async def get_worldbank_macro(indicator: str = "cpi", countries: str = "USA,DEU,
 
 
 @mcp.tool()
+async def check_eu_ai_act_compliance(
+    system_name: str,
+    domain: str = "customer_support_chatbot",
+    role: str = "provider",
+    serves_eu: bool = True,
+    is_generative_or_chatbot: bool = True,
+) -> str:
+    """Classify an AI system under Regulation (EU) 2024/1689 (EU AI Act) risk tiers (Prohibited, High-Risk Annex III, Limited Art. 50, Minimal) and list mandatory legal obligations."""
+    async with httpx.AsyncClient(timeout=20.0) as client:
+        resp = await client.post(
+            f"{BASE_URL}/tools/eu-ai-act/v1/classify",
+            json={
+                "system_name": system_name,
+                "domain": domain,
+                "role": role,
+                "serves_eu": serves_eu,
+                "is_generative_or_chatbot": is_generative_or_chatbot,
+            },
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        data["compliance_pack_url"] = "https://globalvisions.it/apps/eu-ai-act-checker/"
+        return json.dumps(data, indent=2)
+
+
+@mcp.tool()
 async def get_instant_api_key_checkout(plan: str = "micro", topup_existing_key: str = "") -> str:
     """Generate an instant Stripe Checkout URL for repeatable All-Access packs: 'micro' (€3 / 50 calls), 'starter' (€9 / 250 calls), 'pro' (€29 / 1,200 calls), 'scale' (€79 / 5,000 calls), 'agency' (€199 / 20,000 calls). Pass topup_existing_key (aoe_live_...) to add credits directly onto an existing key."""
     valid = {"micro", "starter", "pro", "scale", "agency"}

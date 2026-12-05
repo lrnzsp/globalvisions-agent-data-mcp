@@ -1,0 +1,11 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/draft/2025-09-29/server-registry-openapi",
+  "name": "io.github.lrnzsp/globalvisions-agent-data-mcp",
+  "version": "1.1.0",
+  "description": "16 live international data & compliance MCP tools (US SEC EDGAR, Polymarket mispricing, DeFiLlama yields/hacks, ECB FX & US Treasury, World Bank, Federal Register, NIH ClinicalTrials, openFDA, EU TED tenders, USGS/NASA catastrophe triggers, OSV CVEs & EU AI Act classifier).",
+  "repository": {
+    "url": "https://github.com/lrnzsp/globalvisions-agent-data-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://globalvisions.it/agent-data/"
+}
