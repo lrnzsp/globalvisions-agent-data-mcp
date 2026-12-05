@@ -183,6 +183,30 @@ async def get_us_federal_regulations(
 
 
 @mcp.tool()
+async def get_seismic_catastrophe_triggers(
+    min_magnitude: float = 4.5,
+    lat: float | None = None,
+    lon: float | None = None,
+    max_radius_km: float | None = None,
+    limit: int = 15,
+) -> str:
+    """Fetch geofenced live USGS earthquakes with parametric insurance severity tiers and tsunami warnings."""
+    params: dict[str, Any] = {"min_magnitude": min_magnitude, "limit": limit}
+    if lat is not None and lon is not None and max_radius_km is not None:
+        params.update({"lat": lat, "lon": lon, "max_radius_km": max_radius_km})
+    return await _query("/pods/catastrophe-triggers/v1/earthquakes", "/pods/catastrophe-triggers/v1/preview", params)
+
+
+@mcp.tool()
+async def get_global_natural_hazards(category: str = "", status: str = "open", limit: int = 15) -> str:
+    """Fetch active NASA EONET global hazards (wildfires, severeStorms, volcanoes, floods) with GPS coordinates for InsurTech & supply-chain risk agents."""
+    params: dict[str, Any] = {"status": status, "limit": limit}
+    if category:
+        params["category"] = category
+    return await _query("/pods/catastrophe-triggers/v1/hazards", "/pods/catastrophe-triggers/v1/preview?feed=hazards", params)
+
+
+@mcp.tool()
 async def get_instant_api_key_checkout(plan: str = "micro", topup_existing_key: str = "") -> str:
     """Generate an instant Stripe Checkout URL for repeatable All-Access packs: 'micro' (€3 / 50 calls), 'starter' (€9 / 250 calls), 'pro' (€29 / 1,200 calls), 'scale' (€79 / 5,000 calls), 'agency' (€199 / 20,000 calls). Pass topup_existing_key (aoe_live_...) to add credits directly onto an existing key."""
     valid = {"micro", "starter", "pro", "scale", "agency"}
