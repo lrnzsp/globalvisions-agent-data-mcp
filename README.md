@@ -1,14 +1,19 @@
-# GlobalVisions Agent Data — MCP Server (15 Live International Data Tools)
+# GlobalVisions Agent Data — MCP Server (16 Live International Data & Compliance Tools)
 
-Real-time, machine-tailored international data feeds for AI agents (**Claude Desktop, Claude Code, Cursor, Antigravity, LangGraph, OpenClaw**) — zero scraping maintenance, clean normalized JSON, free 3-record live preview out-of-the-box, repeatable self-service API keys from **€3**, or native **HTTP 402 (Stripe MPP / x402 USDC)**.
+[![GlobalVisions MCP Server](https://glama.ai/mcp/servers/lrnzsp/globalvisions-agent-data-mcp/badges/score.svg)](https://glama.ai/mcp/servers/lrnzsp/globalvisions-agent-data-mcp)
+
+Real-time, machine-tailored international data & EU compliance feeds for AI agents (**Claude Desktop, Claude Code, Cursor, Antigravity, LangGraph, OpenClaw**) — zero scraping maintenance, clean normalized JSON, free 3-record live preview out-of-the-box, repeatable self-service All-Access API keys from **€0.99 (15 calls)**, or native **HTTP 402 (Stripe MPP / x402 USDC)**.
 
 - **Live Hub & Interactive Browser Sandbox:** https://globalvisions.it/agent-data/
-- **Free AI Agent Readiness & `llms.txt` Auditor:** https://globalvisions.it/apps/agent-readiness/
+- **Free AI Agent Readiness & `llms.txt` Auditor (€0.99 SVG Badge / €5 Fix Pack):** https://globalvisions.it/apps/agent-readiness/
+- **Free EU AI Act Risk Classifier (€0.99 Trust Seal / €9 Compliance Pack):** https://globalvisions.it/apps/eu-ai-act-checker/
+- **Free EU CRA SBOM & OSV CVE Auditor (€0.99 Audited Badge / €5 CycloneDX 1.5 Pack):** https://globalvisions.it/apps/sbom-cve-auditor/
+- **12 Engineering & Compliance Guides (EN & IT):** https://globalvisions.it/guides/
 - **Machine-Readable Directory JSON:** https://aoe-gv-engine.fly.dev/v1/agent-directory.json
 
 ---
 
-## Included Live MCP Tools (15 Tools · 10 International Feeds)
+## Included Live MCP Tools (16 Tools · 10 International Feeds + EU AI Act)
 
 | # | Tool | Official Live Source | Use Case |
 | :- | :--- | :--- | :--- |
@@ -26,9 +31,18 @@ Real-time, machine-tailored international data feeds for AI agents (**Claude Des
 | 12 | `get_seismic_catastrophe_triggers` | USGS Earthquake GeoJSON | Geofenced seismic events with parametric insurance severity tiers & tsunami flags |
 | 13 | `get_global_natural_hazards` | NASA EONET v3 | Active global cyclones, wildfires, volcanoes & floods with GPS coordinates |
 | 14 | `get_package_vulnerabilities` | Google OSV.dev API | Normalized CVEs, severity scores & fixed versions across PyPI, npm, Go, crates, Maven |
-| 15 | `get_instant_api_key_checkout` | Stripe Checkout Live | Instant repeatable All-Access packs (`micro` €3 / 50 calls → `agency` €199 / 20,000 calls) |
+| 15 | `get_instant_api_key_checkout` | Stripe Checkout Live | Instant repeatable All-Access packs (`nano` €0.99 / 15 calls → `agency` €199 / 20,000 calls) |
+| 16 | `check_eu_ai_act_compliance` | Regulation (EU) 2024/1689 Engine | Instant EU AI Act risk-tier classification (Art. 5, Annex III, Art. 50, Art. 4) |
 
-> Works **out-of-the-box for free** in 3-record live preview mode (zero API key required). Set `GLOBALVISIONS_API_KEY` from [globalvisions.it/agent-data/](https://globalvisions.it/agent-data/) for full 50-record production queries across all 10 feeds.
+> Works **out-of-the-box for free** in 3-record live preview mode (zero API key required). Set `GLOBALVISIONS_API_KEY` from [globalvisions.it/agent-data/](https://globalvisions.it/agent-data/) (starting at **€0.99**) for full production queries across all 10 feeds.
+
+---
+
+## Companion Ecosystem Integrations
+- **n8n Community Node (8 operations):** https://github.com/lrnzsp/n8n-nodes-globalvisions-agent-data
+- **GitHub Action (GEO & EU CRA CI):** https://github.com/lrnzsp/globalvisions-compliance-action
+- **Zero-Dependency Python CLI & SDK (`gv-data`):** https://github.com/lrnzsp/globalvisions-data-cli
+- **Build Your Own Paid MCP Server (€9 Starter Kit):** https://globalvisions.it/kits/mcp-monetization-kit/
 
 ---
 
