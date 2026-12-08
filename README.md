@@ -38,11 +38,26 @@ Real-time, machine-tailored international data & EU compliance feeds for AI agen
 
 ---
 
+## Run Hosted on Apify Store (Pay-Per-Event · Zero Checkout Friction)
+
+Prefer instant cloud runs billed per event on your existing Apify account? All 5 hosted Actors are live at **[apify.com/lrnz](https://apify.com/lrnz)**:
+
+| Hosted Apify Actor | Pricing | Direct Link |
+| :--- | :--- | :--- |
+| **EU TED Tenders Intelligence** | `$0.01 / event` | https://apify.com/lrnz/aoe-eu-ted-tenders-intelligence |
+| **Polymarket Mispricing Scanner** | `$0.01 / event` | https://apify.com/lrnz/globalvisions-polymarket-mispricing-scanner |
+| **AI Agent Readiness & GEO Auditor** | `$0.05 / event` | https://apify.com/lrnz/ai-agent-readiness-geo-auditor |
+| **EU AI Act Article 50 Classifier** | `$0.05 / event` | https://apify.com/lrnz/eu-ai-act-article-50-classifier |
+| **EU CRA SBOM & CVE Auditor** | `$0.05 / event` | https://apify.com/lrnz/eu-cra-sbom-cve-auditor |
+
+---
+
 ## Companion Ecosystem Integrations
 - **n8n Community Node (8 operations):** https://github.com/lrnzsp/n8n-nodes-globalvisions-agent-data
 - **GitHub Action (GEO & EU CRA CI):** https://github.com/lrnzsp/globalvisions-compliance-action
 - **Zero-Dependency Python CLI & SDK (`gv-data`):** https://github.com/lrnzsp/globalvisions-data-cli
 - **Build Your Own Paid MCP Server (€9 Starter Kit):** https://globalvisions.it/kits/mcp-monetization-kit/
+- **Hosted Pay-Per-Event Apify Store Actors (5 Live):** https://apify.com/lrnz
 
 ---
 
